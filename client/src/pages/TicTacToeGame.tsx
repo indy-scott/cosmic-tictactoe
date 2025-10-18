@@ -122,8 +122,8 @@ export default function TicTacToeGame() {
 
       <div className="relative z-10 container mx-auto px-4 py-8 lg:py-12 max-w-7xl">
         <header className="text-center mb-8 lg:mb-12">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-4">
-            3-Board Tic-Tac-Toe
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4">
+            Cosmic TicTacToe
           </h1>
           <div className="flex items-center justify-center gap-4 mb-6">
             <div className="text-xl sm:text-2xl font-semibold text-muted-foreground">
