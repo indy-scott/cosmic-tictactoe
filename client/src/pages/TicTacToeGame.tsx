@@ -118,7 +118,7 @@ export default function TicTacToeGame() {
         style={{ backgroundImage: `url(${spaceBackground})` }}
       />
       
-      <div className="absolute inset-0 bg-gradient-to-br from-background/85 via-background/75 to-background/90" />
+      <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/92 to-background/97" />
 
       <div className="relative z-10 container mx-auto px-4 py-8 lg:py-12 max-w-7xl">
         <header className="text-center mb-8 lg:mb-12">
