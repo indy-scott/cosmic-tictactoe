@@ -114,11 +114,11 @@ export default function TicTacToeGame() {
   return (
     <div className="min-h-screen relative overflow-hidden">
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${spaceBackground})` }}
       />
       
-      <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/90 to-background/95" />
+      <div className="absolute inset-0 bg-gradient-to-br from-background/60 via-background/50 to-background/65" />
 
       <div className="relative z-10 container mx-auto px-4 py-8 lg:py-12 max-w-7xl">
         <header className="text-center mb-8 lg:mb-12">
