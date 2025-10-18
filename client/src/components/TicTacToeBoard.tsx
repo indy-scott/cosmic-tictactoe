@@ -50,7 +50,7 @@ export default function TicTacToeBoard({
       <div
         className={cn(
           "relative grid grid-cols-3 gap-2 p-4 rounded-md border-4 transition-all duration-200",
-          isActive && !winner && "border-game-board-active shadow-lg shadow-game-board-active/20 animate-pulse",
+          isActive && !winner && "border-game-board-active animate-border-pulse",
           !isActive && !winner && "border-game-board-inactive opacity-60 scale-95",
           winner === "X" && "border-game-board-won bg-game-board-won/5",
           winner === "O" && "border-game-board-won bg-game-board-won/5",

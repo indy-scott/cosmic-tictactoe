@@ -104,10 +104,21 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        "border-pulse": {
+          "0%, 100%": { 
+            borderColor: "hsl(var(--board-active))",
+            boxShadow: "0 10px 25px -5px hsl(var(--board-active) / 0.2)"
+          },
+          "50%": { 
+            borderColor: "hsl(var(--board-active) / 0.6)",
+            boxShadow: "0 10px 25px -5px hsl(var(--board-active) / 0.4)"
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "border-pulse": "border-pulse 2.5s ease-in-out infinite",
       },
     },
   },
