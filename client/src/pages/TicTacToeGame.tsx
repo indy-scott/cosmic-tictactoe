@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import TicTacToeBoard, { BoardState } from "@/components/TicTacToeBoard";
 import WinnerCelebration from "@/components/WinnerCelebration";
+import TieCelebration from "@/components/TieCelebration";
 import { Button } from "@/components/ui/button";
 import { RotateCcw, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -47,13 +48,31 @@ export default function TicTacToeGame() {
   const [winningLines, setWinningLines] = useState<number[][]>([[], [], []]);
   const [matchScore, setMatchScore] = useState({ X: 0, O: 0 });
   const [matchWinner, setMatchWinner] = useState<Player | null>(null);
+  const [showTie, setShowTie] = useState(false);
+
+  useEffect(() => {
+    // Check if all boards are finished
+    const allFinished = boardWinners.every(w => w !== null);
+    if (allFinished && !matchWinner && !showTie) {
+      // Determine winner by final score
+      if (matchScore.X > matchScore.O) {
+        setMatchWinner("X");
+      } else if (matchScore.O > matchScore.X) {
+        setMatchWinner("O");
+      } else {
+        // It's a tie
+        setShowTie(true);
+      }
+    }
+  }, [boardWinners, matchScore, matchWinner, showTie]);
 
   const handleCellClick = (boardIndex: number, cellIndex: number) => {
     if (
       boardIndex !== activeBoard ||
       boards[boardIndex][cellIndex] ||
       boardWinners[boardIndex] ||
-      matchWinner
+      matchWinner ||
+      showTie
     ) {
       return;
     }
@@ -77,11 +96,6 @@ export default function TicTacToeGame() {
         const newScore = { ...matchScore };
         newScore[winner] += 1;
         setMatchScore(newScore);
-
-        if (newScore[winner] >= 2) {
-          setMatchWinner(winner);
-          return;
-        }
       }
     }
 
@@ -106,6 +120,7 @@ export default function TicTacToeGame() {
     setBoardWinners([null, null, null]);
     setWinningLines([[], [], []]);
     setMatchWinner(null);
+    setShowTie(false);
   };
 
   const resetMatch = () => {
@@ -117,6 +132,7 @@ export default function TicTacToeGame() {
     <div className="min-h-screen relative overflow-hidden">
       <AnimatePresence>
         {matchWinner && <WinnerCelebration winner={matchWinner} />}
+        {showTie && <TieCelebration />}
       </AnimatePresence>
 
       <div
@@ -146,7 +162,7 @@ export default function TicTacToeGame() {
             </div>
           </div>
 
-          {!matchWinner ? (
+          {!matchWinner && !showTie ? (
             <div
               className={cn(
                 "inline-block px-6 py-3 rounded-lg font-bold text-2xl sm:text-3xl lg:text-4xl transition-colors",
@@ -157,7 +173,7 @@ export default function TicTacToeGame() {
             >
               Player {currentPlayer}'s Turn
             </div>
-          ) : (
+          ) : matchWinner ? (
             <div className="flex flex-col items-center gap-4">
               <div
                 className={cn(
@@ -180,7 +196,22 @@ export default function TicTacToeGame() {
                 New Match
               </Button>
             </div>
-          )}
+          ) : showTie ? (
+            <div className="flex flex-col items-center gap-4">
+              <div className="inline-flex items-center gap-3 px-8 py-4 rounded-lg font-bold text-3xl sm:text-4xl lg:text-5xl text-muted-foreground bg-muted/10">
+                Match Tied!
+              </div>
+              <Button
+                onClick={resetMatch}
+                size="lg"
+                className="text-lg"
+                data-testid="button-new-match"
+              >
+                <RotateCcw className="w-5 h-5 mr-2" />
+                New Match
+              </Button>
+            </div>
+          ) : null}
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-8">
@@ -197,7 +228,7 @@ export default function TicTacToeGame() {
           ))}
         </div>
 
-        {!matchWinner && (
+        {!matchWinner && !showTie && (
           <div className="text-center">
             <Button
               onClick={resetGame}

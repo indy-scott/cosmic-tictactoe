@@ -39,6 +39,31 @@ export default function WinnerCelebration({ winner, onComplete }: WinnerCelebrat
       });
     }
     setConfetti(particles);
+
+    // Play celebration sound using Web Audio API
+    const audioContext = new AudioContext();
+    const playNote = (frequency: number, duration: number, startTime: number, volume: number = 0.3) => {
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+      
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      oscillator.frequency.value = frequency;
+      oscillator.type = 'sine';
+      
+      gainNode.gain.setValueAtTime(volume, audioContext.currentTime + startTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + startTime + duration);
+      
+      oscillator.start(audioContext.currentTime + startTime);
+      oscillator.stop(audioContext.currentTime + startTime + duration);
+    };
+
+    // Victory fanfare melody
+    playNote(523.25, 0.15, 0);     // C5
+    playNote(659.25, 0.15, 0.15);  // E5
+    playNote(783.99, 0.15, 0.3);   // G5
+    playNote(1046.50, 0.4, 0.45);  // C6 (long)
   }, [winner]);
 
   return (
