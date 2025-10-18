@@ -1,9 +1,11 @@
 import { useState } from "react";
 import TicTacToeBoard, { BoardState } from "@/components/TicTacToeBoard";
+import WinnerCelebration from "@/components/WinnerCelebration";
 import { Button } from "@/components/ui/button";
 import { RotateCcw, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import spaceBackground from "@assets/generated_images/cosmic_space_game_background_2772b688.png";
+import { AnimatePresence } from "framer-motion";
 
 type Player = "X" | "O";
 type Winner = Player | "draw" | null;
@@ -113,6 +115,10 @@ export default function TicTacToeGame() {
 
   return (
     <div className="min-h-screen relative overflow-hidden">
+      <AnimatePresence>
+        {matchWinner && <WinnerCelebration winner={matchWinner} />}
+      </AnimatePresence>
+
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${spaceBackground})` }}
